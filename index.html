@@ -2,884 +2,395 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <meta
-        name="description"
-        content="Harshit Moondra's robotics and machine learning research portfolio."
-    >
-
-    <title>Harshit Moondra | Robotics and Machine Learning</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Harshit Moondra, robotics graduate student at Purdue University working on robot learning and multi-agent reinforcement learning.">
+    <title>Harshit Moondra</title>
 
     <style>
         :root {
-            --background: #f4f6f8;
-            --surface: #ffffff;
-            --surface-dark: #111827;
-            --text: #1f2937;
-            --muted: #5f6b7a;
-            --border: #dfe4ea;
-            --primary: #1d4ed8;
-            --primary-dark: #1e3a8a;
-            --light-button: #e8eef8;
-            --max-width: 1100px;
+            --text: #1a1a1a;
+            --muted: #5c5c5c;
+            --link: #1a5fb4;
+            --rule: #e3e3e3;
+            --highlight: #fff6d6;
         }
 
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
-            font-family:
-                Inter,
-                Arial,
-                Helvetica,
-                sans-serif;
-            line-height: 1.65;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
             color: var(--text);
-            background: var(--background);
+            background: #fff;
         }
 
-        a {
-            color: var(--primary);
-        }
-
-        img {
-            max-width: 100%;
-            display: block;
-        }
-
-        header {
-            min-height: 80vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 80px 24px;
-            text-align: center;
-            color: white;
-            background:
-                linear-gradient(
-                    135deg,
-                    #0f172a,
-                    #172554,
-                    #1e3a8a
-                );
-        }
-
-        .hero {
-            max-width: 850px;
-        }
-
-        .hero-label {
-            margin-bottom: 18px;
-            font-size: 0.95rem;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: #bfdbfe;
-        }
-
-        .hero h1 {
-            margin: 0;
-            font-size: clamp(2.8rem, 7vw, 5rem);
-            line-height: 1.05;
-        }
-
-        .hero-description {
-            max-width: 750px;
-            margin: 24px auto 0;
-            font-size: 1.2rem;
-            color: #dbeafe;
-        }
-
-        .hero-links {
-            margin-top: 32px;
-        }
-
-        nav {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 10px 24px;
-            padding: 16px 20px;
-            background: rgba(255, 255, 255, 0.96);
-            border-bottom: 1px solid var(--border);
-            backdrop-filter: blur(12px);
-        }
-
-        nav a {
-            color: var(--text);
-            text-decoration: none;
-            font-weight: 700;
-        }
--
-        nav a:hover {
-            color: var(--primary);
-        }
+        a { color: var(--link); text-decoration: none; }
+        a:hover { text-decoration: underline; }
 
         main {
-            max-width: var(--max-width);
+            max-width: 860px;
             margin: 0 auto;
-            padding: 70px 22px;
+            padding: 56px 24px 40px;
         }
 
-        section {
-            margin-bottom: 100px;
-            scroll-margin-top: 90px;
+        /* ---------- Intro ---------- */
+        .intro {
+            display: grid;
+            grid-template-columns: 1fr 210px;
+            gap: 40px;
+            align-items: start;
         }
 
-        .section-heading {
-            margin-bottom: 32px;
+        h1 {
+            margin: 0 0 4px;
+            font-size: 2.1rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
         }
 
-        .section-heading p {
-            max-width: 750px;
-            margin: 8px 0 0;
+        .role {
+            margin: 0 0 20px;
             color: var(--muted);
         }
 
-        h2 {
-            margin: 0;
-            font-size: clamp(2rem, 4vw, 2.8rem);
-            line-height: 1.2;
+        .intro p { margin: 0 0 14px; }
+
+        .links {
+            margin-top: 18px;
+            font-size: 0.97rem;
         }
 
-        h3 {
-            margin-top: 0;
-            line-height: 1.3;
+        .links a + a::before {
+            content: "/";
+            margin: 0 10px;
+            color: #b0b0b0;
+            display: inline-block;
         }
 
-        .card {
-            margin-bottom: 28px;
-            padding: 32px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-        }
-
-        .project-card {
-            margin-bottom: 34px;
-        }
-        .profile-photo {
-            width: 130px;
-            height: 130px;
+        .photo {
+            width: 210px;
+            height: 210px;
             border-radius: 50%;
             object-fit: cover;
-
-            margin: 0 auto 20px;
-
-            border: 4px solid white;
-
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.20);
+            object-position: center 25%;
         }
 
-        .project-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 20px;
-            flex-wrap: wrap;
+        /* ---------- Sections ---------- */
+        section { margin-top: 52px; }
+
+        h2 {
+            margin: 0 0 18px;
+            padding-bottom: 6px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border-bottom: 1px solid var(--rule);
         }
 
-        .project-number {
-            font-size: 0.85rem;
-            font-weight: 800;
-            letter-spacing: 0.1em;
-            color: var(--primary);
-            text-transform: uppercase;
+        /* News */
+        .news {
+            list-style: none;
+            margin: 0;
+            padding: 0;
         }
 
-        .project-card h3 {
-            margin: 8px 0 12px;
-            font-size: 1.65rem;
-        }
-
-        .project-summary {
-            color: var(--muted);
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin: 18px 0;
-        }
-
-        .tag {
-            padding: 6px 10px;
-            font-size: 0.84rem;
-            font-weight: 700;
-            color: #1e3a8a;
-            background: #dbeafe;
-            border-radius: 999px;
-        }
-
-        .result-box {
-            margin: 22px 0;
-            padding: 18px;
-            background: #f8fafc;
-            border-left: 4px solid var(--primary);
-            border-radius: 8px;
-        }
-
-        .result-box strong {
-            display: block;
-            margin-bottom: 4px;
-        }
-
-        .button-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 24px;
-        }
-
-        .button {
-            display: inline-block;
-            padding: 11px 17px;
-            color: white;
-            background: var(--primary);
-            border: 1px solid var(--primary);
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 800;
-            transition:
-                transform 0.15s ease,
-                background 0.15s ease;
-        }
-
-        .button:hover {
-            transform: translateY(-1px);
-            background: var(--primary-dark);
-        }
-
-        .button.secondary {
-            color: var(--text);
-            background: white;
-            border-color: var(--border);
-        }
-
-        .button.light {
-            color: var(--primary-dark);
-            background: var(--light-button);
-            border-color: var(--light-button);
-        }
-
-        .video-container {
-            position: relative;
-            width: 100%;
-            margin-top: 24px;
-            padding-bottom: 56.25%;
-            overflow: hidden;
-            background: #000;
-            border-radius: 14px;
-        }
-
-        .video-container iframe {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-
-        .two-column {
+        .news li {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 24px;
-        }
-
-        .experience-title {
-            margin-bottom: 6px;
-            font-size: 1.3rem;
-        }
-
-        .experience-meta {
-            margin-bottom: 18px;
-            color: var(--primary);
-            font-weight: 700;
-        }
-
-        .publication-title {
-            font-size: 1.3rem;
+            grid-template-columns: 90px 1fr;
+            gap: 12px;
             margin-bottom: 8px;
         }
 
-        .publication-meta {
+        .news .date {
             color: var(--muted);
+            font-variant-numeric: tabular-nums;
         }
+
+        /* Publications and projects */
+        .entry {
+            margin-bottom: 26px;
+            padding: 14px 16px;
+            border-radius: 6px;
+        }
+
+        .entry.featured { background: var(--highlight); }
+
+        .entry-title {
+            display: block;
+            font-weight: 600;
+            font-size: 1.05rem;
+            line-height: 1.4;
+            color: var(--text);
+        }
+
+        a.entry-title:hover { color: var(--link); }
+
+        .authors, .venue { margin: 4px 0 0; }
+
+        .venue em { font-style: italic; }
 
         .award {
+            color: #a6340b;
+            font-weight: 600;
+        }
+
+        .entry-links {
+            margin: 6px 0 0;
+            font-size: 0.95rem;
+        }
+
+        .entry-links a + a::before {
+            content: "/";
+            margin: 0 8px;
+            color: #b0b0b0;
             display: inline-block;
-            margin-top: 10px;
-            padding: 6px 10px;
-            font-size: 0.85rem;
-            font-weight: 800;
-            color: #713f12;
-            background: #fef3c7;
-            border-radius: 999px;
         }
 
-        .contact-grid {
+        .entry-desc {
+            margin: 8px 0 0;
+            color: #333;
+        }
+
+        /* Experience and education */
+        .row {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 18px;
+            grid-template-columns: 1fr auto;
+            gap: 16px;
+            margin-bottom: 18px;
         }
 
-        .contact-card {
-            padding: 24px;
-            text-align: center;
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 14px;
-        }
-
-        .contact-card h3 {
-            margin-bottom: 8px;
-        }
+        .row .place { font-weight: 600; }
+        .row .detail { color: var(--muted); }
+        .row .when { color: var(--muted); white-space: nowrap; }
+        .row p { margin: 4px 0 0; }
 
         footer {
-            padding: 34px 20px;
-            text-align: center;
-            color: #d1d5db;
-            background: var(--surface-dark);
+            margin-top: 60px;
+            padding-top: 16px;
+            border-top: 1px solid var(--rule);
+            font-size: 0.85rem;
+            color: var(--muted);
         }
 
-        @media (max-width: 800px) {
-            .two-column,
-            .contact-grid {
+        @media (max-width: 680px) {
+            main { padding-top: 36px; }
+
+            .intro {
                 grid-template-columns: 1fr;
+                gap: 20px;
             }
 
-            .card {
-                padding: 24px;
+            .photo {
+                order: -1;
+                width: 150px;
+                height: 150px;
             }
 
-            header {
-                min-height: 70vh;
-            }
+            .news li { grid-template-columns: 1fr; gap: 0; }
+            .row { grid-template-columns: 1fr; gap: 0; }
         }
     </style>
 </head>
 
 <body>
-
-<header>
-    <div class="hero">
-        <img
-         src="assets/images/Professional_New_Photo.jpg"
-         alt="Harshit Moondra"
-         class="profile-photo"/>
-
-        <div class="hero-label">
-            Robotics · Control · Robot Learning
-        </div>
-
-        <h1>Harshit Moondra</h1>
-
-        <p class="hero-description">
-            M.S. Engineering student specializing in Robotics at Purdue
-            University. My work focuses on robot learning, model predictive
-            control, imitation learning, multi-agent reinforcement learning,
-            and autonomous robotic systems.
-        </p>
-
-        <div class="hero-links">
-            <a
-                class="button"
-                href="#projects"
-            >
-                View Projects
-            </a>
-
-            <a
-                class="button secondary"
-                href="https://github.com/MoondraHarshit"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                GitHub
-            </a>
-
-            <a
-                class="button secondary"
-                href="https://www.linkedin.com/in/harshit-moondra-75056636b/"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                LinkedIn
-            </a>
-        </div>
-    </div>
-</header>
-
-<nav>
-    <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#research">Research</a>
-    <a href="#publications">Publications</a>
-    <a href="#contact">Contact</a>
-</nav>
-
 <main>
 
-    <!-- ABOUT -->
-    <section id="about">
-        <div class="section-heading">
-            <h2>About Me</h2>
+    <!-- INTRO -->
+    <div class="intro">
+        <div>
+            <h1>Harshit Moondra</h1>
+            <p class="role">M.S.E. Student, Robotics &middot; Purdue University</p>
+
+            <p>
+                I am a master's student in Interdisciplinary Engineering (Robotics) at
+                Purdue University, where I work in the SCALE Robotics Lab with
+                Prof. Rohan Paleja. Before Purdue, I studied Naval Architecture and
+                Ocean Engineering at IIT Madras.
+            </p>
+
+            <p>
+                My research is in robot learning. I started in multi-agent
+                reinforcement learning and now work on learned manipulation policies
+                on real robots. I am interested in using reinforcement learning to
+                improve policies trained from demonstrations, so that robots can
+                recover from situations their demonstrations never covered.
+            </p>
+
+            <p>
+                I am applying to PhD programs for Fall 2027.
+            </p>
+
+            <div class="links">
+                <a href="mailto:hmoondra@purdue.edu">Email</a><a href="https://github.com/MoondraHarshit" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/harshit-moondra-75056636b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
         </div>
 
-        <div class="card">
-            <p>
-                I am a robotics graduate student at Purdue University and a
-                Research Assistant in the SCALE Robotics Lab. I am
-                interested in developing learning-enabled robotic systems that
-                combine data-driven methods with model-based control.
-            </p>
+        <img class="photo" src="assets/images/Professional_New_Photo.jpg" alt="Photo of Harshit Moondra">
+    </div>
 
-            <p>
-                My current interests include robot learning, reinforcement
-                learning, imitation learning, multi-agent autonomy, model
-                predictive control, koopman operator, mobile manipulation, and
-                safe decision-making under uncertainty.
-            </p>
+    <!-- NEWS -->
+    <section id="news">
+        <h2>News</h2>
+        <ul class="news">
+            <li>
+                <span class="date">Dec 2026</span>
+                <span><a href="https://openreview.net/forum?id=B9LfBribE6" target="_blank" rel="noopener noreferrer">ART</a> was accepted to ICLR 2027.</span>
+            </li>
+            <li>
+                <span class="date">2025</span>
+                <span>Received the Best Paper Award at IEEE INDISCON 2025.</span>
+            </li>
+        </ul>
+    </section>
 
-            <div class="tags">
-                <span class="tag">Robot Learning</span>
-                <span class="tag">Model Predictive Control</span>
-                <span class="tag">Koopman Operator</span>
-                <span class="tag">Reinforcement Learning</span>
-                <span class="tag">Imitation Learning</span>
-                <span class="tag">Multi-Agent Systems</span>
-                <span class="tag">ROS 2</span>
-                <span class="tag">PyTorch</span>
-                <span class="tag">MuJoCo</span>
-            </div>
+    <!-- PUBLICATIONS -->
+    <section id="publications">
+        <h2>Publications</h2>
+
+        <div class="entry featured">
+            <a class="entry-title" href="https://openreview.net/forum?id=B9LfBribE6" target="_blank" rel="noopener noreferrer">
+                Auxiliary Representation Transfer for Multi-Agent Policy Optimization
+            </a>
+            <p class="authors"><strong>Harshit Moondra</strong>, Rohan Paleja</p>
+            <p class="venue"><em>International Conference on Learning Representations (ICLR)</em>, 2027</p>
+            <p class="entry-links">
+                <a href="https://openreview.net/forum?id=B9LfBribE6" target="_blank" rel="noopener noreferrer">OpenReview</a>
+            </p>
+            <p class="entry-desc">
+                A Koopman model trained on full-state trajectories and joint actions
+                learns a representation of team dynamics that no single agent can
+                observe. Each agent's policy learns to predict this representation
+                from its own observations through an auxiliary objective, and acts on
+                those observations alone at deployment. ART matched or improved MAPPO
+                and HAPPO in every setting tested.
+            </p>
+        </div>
+
+        <div class="entry">
+            <a class="entry-title" href="https://doi.org/10.1109/INDISCON66021.2025.11252242" target="_blank" rel="noopener noreferrer">
+                Computational Fluid-Based Analysis of Submersible Pressure Hull for
+                Multimedium Robots
+            </a>
+            <p class="authors">
+                Siddhant Panigrahi, <strong>Harshit Moondra</strong>, Siddhant Erande,
+                Aastha Mishra, Poongavanam Palani, Asokan Thondiyath
+            </p>
+            <p class="venue"><em>IEEE INDISCON</em>, 2025 &middot; <span class="award">Best Paper Award</span></p>
+            <p class="entry-links">
+                <a href="https://doi.org/10.1109/INDISCON66021.2025.11252242" target="_blank" rel="noopener noreferrer">IEEE Xplore</a>
+            </p>
         </div>
     </section>
 
     <!-- PROJECTS -->
     <section id="projects">
-        <div class="section-heading">
-            <h2>Featured Projects</h2>
+        <h2>Projects</h2>
 
-            <p>
-                Selected robotics and machine learning projects, with code,
-                reports, demonstrations, and supplementary resources.
+        <div class="entry">
+            <span class="entry-title">Dual RL for Flow-Matching Robot Policies</span>
+            <p class="entry-links">
+                <a href="https://github.com/wang4433/cs593-flowq" target="_blank" rel="noopener noreferrer">Code</a>
+            </p>
+            <p class="entry-desc">
+                Added a learned flow correction to DSRL's noise steering for a pretrained
+                flow-matching policy. Dual RL reduced task completion time by up to 18%
+                and increased task success by up to 23.5% relative to DSRL.
             </p>
         </div>
 
-        <!-- PROJECT 1: QUADRUPED -->
-        <article class="card project-card">
-            <div class="project-header">
-                <div>
-                    <div class="project-number">Project 01</div>
-
-                    <h3>
-                        MPC + Residual Reinforcement Learning for
-                        Quadrupedal Robots
-                    </h3>
-                </div>
-            </div>
-
-            <p class="project-summary">
-                A hybrid locomotion architecture combining convex model
-                predictive control with a Soft Actor-Critic residual policy for
-                the Unitree A1 quadruped in MuJoCo. The learned policy augments
-                MPC with foothold corrections and joint-torque residuals on
-                rough terrain.
+        <div class="entry">
+            <span class="entry-title">MPC + Residual Reinforcement Learning for Quadrupedal Robots</span>
+            <p class="entry-links">
+                <a href="https://github.com/MoondraHarshit/Composing-Control-Policies-MPC-using-RL-for-Quadrupedal-Robots" target="_blank" rel="noopener noreferrer">Code</a><a href="assets/pdfs/ModelPredControl_RL.pdf" target="_blank">Report</a>
             </p>
-
-            <div class="tags">
-                <span class="tag">MPC</span>
-                <span class="tag">Residual RL</span>
-                <span class="tag">SAC</span>
-                <span class="tag">MuJoCo</span>
-                <span class="tag">Unitree A1</span>
-                <span class="tag">Quadruped Control</span>
-            </div>
-
-            <div class="result-box">
-                <strong>Key result</strong>
-
-                The residual policy reduced body-attitude excursions in several
-                rough-terrain evaluations, while revealing a trade-off between
-                stabilization and forward-speed tracking.
-            </div>
-
-            <div class="button-row">
-                <a
-                    class="button"
-                    href="https://github.com/MoondraHarshit/Composing-Control-Policies-MPC-using-RL-for-Quadrupedal-Robots"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    GitHub
-                </a>
-
-                <a
-                    class="button secondary"
-                    href="assets/pdfs/ModelPredControl_RL.pdf"
-                    target="_blank"
-                >
-                    Read Report
-                </a>
-
-
-            </div>
-        </article>
-
-        <!-- PROJECT 2: MIST -->
-        <article class="card project-card">
-            <div class="project-number">Project 02</div>
-
-            <h3>
-                MIST: Latent Fault Adaptation for Multi-Drone Payload
-                Transport
-            </h3>
-
-            <p class="project-summary">
-                A multi-agent reinforcement learning framework that combines a
-                GRU-based context encoder with MAPPO to infer hidden actuator
-                faults during cooperative UAV payload transport.
+            <p class="entry-desc">
+                Combined convex MPC with a Soft Actor-Critic residual policy for the
+                Unitree A1 in MuJoCo. The residual policy adds foothold corrections and
+                joint-torque residuals on rough terrain. It reduced body-attitude
+                excursions in several evaluations, with a trade-off against
+                forward-speed tracking.
             </p>
-
-            <div class="tags">
-                <span class="tag">MAPPO</span>
-                <span class="tag">Multi-Agent RL</span>
-                <span class="tag">GRU</span>
-                <span class="tag">Fault Adaptation</span>
-                <span class="tag">PyBullet</span>
-                <span class="tag">UAVs</span>
-            </div>
-
-            <div class="result-box">
-                <strong>Key result</strong>
-
-                MIST achieved performance comparable to vanilla MAPPO while
-                substantially reducing per-scenario variance across several
-                actuator-fault configurations.
-            </div>
-
-            <div class="button-row">
-                <a
-                    class="button"
-                    href="https://github.com/MoondraHarshit/MIST"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    GitHub
-                </a>
-
-                <a
-                    class="button secondary"
-                    href="assets/pdfs/Report_Title__16___1_.pdf"
-                    target="_blank"
-                >
-                    Read Report
-                </a>
-
-            
-            </div>
-        </article>
-
-        <!-- PROJECT 3: GAIL -->
-        <article class="card project-card">
-            <div class="project-number">Project 03</div>
-
-            <h3>
-                Benchmarking GAIL Against Imitation-Learning Baselines
-            </h3>
-
-            <p class="project-summary">
-                A PyTorch reproduction and benchmarking study comparing
-                Generative Adversarial Imitation Learning, DAgger, Behavioral
-                Cloning, and PPO under clean and noisy expert demonstrations.
-            </p>
-
-            <div class="tags">
-                <span class="tag">GAIL</span>
-                <span class="tag">DAgger</span>
-                <span class="tag">Behavioral Cloning</span>
-                <span class="tag">PPO</span>
-                <span class="tag">PyTorch</span>
-                <span class="tag">Gymnasium</span>
-            </div>
-
-            <div class="result-box">
-                <strong>Key result</strong>
-
-                GAIL outperformed Behavioral Cloning and PPO on noisy CartPole
-                demonstrations, while Behavioral Cloning remained more stable
-                than GAIL on Acrobot, showing that adversarial imitation
-                performance is strongly environment-dependent.
-            </div>
-
-            <div class="video-container">
-                <iframe
-                    src="https://www.loom.com/embed/61e29c30453e4cf2b644d1ac06a6d165"
-                    title="GAIL benchmarking project demonstration"
-                    allowfullscreen
-                ></iframe>
-            </div>
-
-            <div class="button-row">
-                <a
-                    class="button"
-                    href="https://github.com/MoondraHarshit/Benchmarking-GAIL-with-baselines"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    GitHub
-                </a>
-
-                <a
-                    class="button secondary"
-                    href="assets/pdfs/AI_final_Submission.pdf"
-                    target="_blank"
-                >
-                    Read Report
-                </a>
-            </div>
-        </article>
-
-
-        <!--
-            COPY THIS ENTIRE ARTICLE BLOCK TO ADD ANOTHER PROJECT.
-
-        <article class="card project-card">
-            <div class="project-number">Project 05</div>
-
-            <h3>PROJECT TITLE</h3>
-
-            <p class="project-summary">
-                Describe the problem, approach, and contribution.
-            </p>
-
-            <div class="tags">
-                <span class="tag">Technology</span>
-                <span class="tag">Method</span>
-            </div>
-
-            <div class="result-box">
-                <strong>Key result</strong>
-                Add the most important quantitative or technical outcome.
-            </div>
-
-            <div class="button-row">
-                <a
-                    class="button"
-                    href="GITHUB_LINK"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    GitHub
-                </a>
-
-                <a
-                    class="button secondary"
-                    href="assets/pdfs/REPORT_FILENAME.pdf"
-                    target="_blank"
-                >
-                    Read Report
-                </a>
-
-                <a
-                    class="button light"
-                    href="VIDEO_OR_DRIVE_LINK"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Demo or Resources
-                </a>
-            </div>
-        </article>
-        -->
-    </section>
-
-    <!-- RESEARCH EXPERIENCE -->
-    <section id="research">
-        <div class="section-heading">
-            <h2>Research Experience</h2>
         </div>
 
-        <div class="two-column">
-            <article class="card">
-                <h3 class="experience-title">
-                    SCALE Robotics Lab
-                </h3>
+        <div class="entry">
+            <span class="entry-title">MIST: Latent Fault Adaptation for Multi-Drone Payload Transport</span>
+            <p class="entry-links">
+                <a href="https://github.com/MoondraHarshit/MIST" target="_blank" rel="noopener noreferrer">Code</a><a href="assets/pdfs/Report_Title__16___1_.pdf" target="_blank">Report</a>
+            </p>
+            <p class="entry-desc">
+                Paired a GRU context encoder with MAPPO to infer hidden actuator faults
+                during cooperative UAV payload transport. MIST performed comparably to
+                MAPPO while substantially reducing per-scenario variance across fault
+                configurations.
+            </p>
+        </div>
 
-                <div class="experience-meta">
-                    Purdue University · Research Assistant
-                </div>
-
-                <p>
-                    Working on vision-guided mobile manipulation, robot
-                    learning, imitation learning, model predictive control, and
-                    multi-agent robotic systems.
-                </p>
-
-                <p>
-                    Current work includes ROS 2, MoveIt, OpenCV, physical robot
-                    learning, Action Chunking Transformers, and
-                    uncertainty-aware control.
-                </p>
-            </article>
-
-            <article class="card">
-                <h3 class="experience-title">
-                    Robotics Lab
-                </h3>
-
-                <div class="experience-meta">
-                    IIT Madras · Research Fellow
-                </div>
-
-                <p>
-                    Conducted research on multi-medium robotic systems,
-                    biomimetic submersible pressure hulls, computational fluid
-                    dynamics, and aerial-aquatic robotic motion.
-                </p>
-
-                <p>
-                    The work included SolidWorks, ANSYS Fluent, MATLAB,
-                    Simulink, fluid-structure analysis, and robotic system
-                    design.
-                </p>
-            </article>
+        <div class="entry">
+            <span class="entry-title">Benchmarking GAIL Against Imitation-Learning Baselines</span>
+            <p class="entry-links">
+                <a href="https://github.com/MoondraHarshit/Benchmarking-GAIL-with-baselines" target="_blank" rel="noopener noreferrer">Code</a><a href="assets/pdfs/AI_final_Submission.pdf" target="_blank">Report</a><a href="https://www.loom.com/embed/61e29c30453e4cf2b644d1ac06a6d165" target="_blank" rel="noopener noreferrer">Video</a>
+            </p>
+            <p class="entry-desc">
+                Compared GAIL, DAgger, Behavioral Cloning and PPO under clean and noisy
+                expert demonstrations. GAIL beat Behavioral Cloning and PPO on noisy
+                CartPole, while Behavioral Cloning was more stable on Acrobot.
+            </p>
         </div>
     </section>
 
-    <!-- PUBLICATIONS -->
-    <section id="publications">
-        <div class="section-heading">
-            <h2>Publications</h2>
+    <!-- EXPERIENCE -->
+    <section id="experience">
+        <h2>Research Experience</h2>
 
-            <p>
-                Published work and research papers.
-            </p>
+        <div class="row">
+            <div>
+                <div class="place">SCALE Robotics Lab, Purdue University</div>
+                <div class="detail">Graduate Research Assistant &middot; Advisor: Prof. Rohan Paleja</div>
+                <p>
+                    Multi-agent reinforcement learning, imitation learning with ACT on a
+                    Trossen Mobile ALOHA, inference delay in action-chunking policies,
+                    and task allocation for multi-arm manipulation.
+                </p>
+            </div>
         </div>
 
-        <article class="card">
-            <h3 class="publication-title">
-                A Comprehensive Structural and Hydrodynamic Investigation of Biomimetic
-                Pressure Hulls for Autonomous Underwater Vehicles
-            </h3>
-
-            <p class="publication-meta">
-                Siddhant Panigrahi, <strong>Harshit Moondra</strong>,
-                Siddhant Erande, Aastha Mishra,
-                Poongavanam Palani, Asokan Thondiyath
-            </p>
-
-            <p class="publication-meta">
-                <em>IEEE INDISCON 2025</em>
-            </p>
-
-            <span class="award">🏆 Best Paper Award</span>
-            <p>
-                Evaluated and designed efficient pressure hulls for underwater robotic
-                platforms, reducing hydrodynamic drag while ensuring structural integrity
-                under underwater operating conditions.
-            </p>
-
-            <div class="button-row">
-                <a
-                    class="button"
-                    href="https://ieeexplore.ieee.org/document/11252242"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    View Published Paper
-                </a>
-
-                <!--
-                Use this instead if you upload the PDF directly:
-
-                <a
-                    class="button secondary"
-                    href="assets/pdfs/IEEE_INDISCON_Paper.pdf"
-                    target="_blank"
-                >
-                    Read Paper
-                </a>
-                -->
-            </div>
-        </article>
-
-        <!--
-            Do not publicly identify a double-blind manuscript while it is
-            under review unless the venue's anonymity rules permit it.
-        -->
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact">
-        <div class="section-heading">
-            <h2>Contact</h2>
-
-            <p>
-                I am interested in research collaborations, Ph.D.
-                opportunities, and robotics or machine-learning roles.
-            </p>
-        </div>
-
-        <div class="contact-grid">
-            <div class="contact-card">
-                <h3>Email</h3>
-
-                <a href="mailto:hmoondra@purdue.edu">
-                    hmoondra@purdue.edu
-                </a>
-            </div>
-
-            <div class="contact-card">
-                <h3>GitHub</h3>
-
-                <a
-                    href="https://github.com/MoondraHarshit"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    MoondraHarshit
-                </a>
-            </div>
-
-            <div class="contact-card">
-                <h3>LinkedIn</h3>
-
-                <a
-                    href="https://www.linkedin.com/in/harshit-moondra-75056636b/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    View Profile
-                </a>
+        <div class="row">
+            <div>
+                <div class="place">Robotics Lab, IIT Madras</div>
+                <div class="detail">Research Fellow &middot; Advisor: Prof. Asokan Thondiyath</div>
+                <p>
+                    Multi-medium robots, biomimetic submersible pressure hulls,
+                    computational fluid dynamics, and aerial-aquatic motion.
+                </p>
             </div>
         </div>
     </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+        <h2>Education</h2>
+
+        <div class="row">
+            <div>
+                <div class="place">Purdue University</div>
+                <div class="detail">M.S.E., Interdisciplinary Engineering (Robotics)</div>
+            </div>
+            <div class="when">Expected May 2027</div>
+        </div>
+
+        <div class="row">
+            <div>
+                <div class="place">Indian Institute of Technology Madras</div>
+                <div class="detail">B.Tech., Naval Architecture and Ocean Engineering</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 Harshit Moondra
+    </footer>
 
 </main>
-
-<footer>
-    <p>
-        © 2026 Harshit Moondra · Built with GitHub Pages
-    </p>
-</footer>
-
 </body>
 </html>
-```
